@@ -2,6 +2,9 @@ import numpy as np
 from matplotlib import pyplot as plt
 from astropy import units as u
 
+import warnings
+from astropy.utils.exceptions import AstropyWarning
+warnings.simplefilter('ignore', category=AstropyWarning)
 
 def match(data_hr, data_lr, info_hr, info_lr):
     '''
@@ -52,7 +55,7 @@ def match(data_hr, data_lr, info_hr, info_lr):
 
     # print("REPROJ SHAPE: ", reproj_hr_pix.shape)
 
-    reproj_hr_jy_arc2 =(reproj_hr_pix /beam_solid_angle_lr.to(u.arcsec**2).value)
+    reproj_hr_jy_arc2 =(reproj_hr_pix / (info_lr['pix_size_arcsec']**2).value)#/beam_solid_angle_lr.to(u.arcsec**2).value)
 
     reproj_hr_pixel_norm = reproj_hr_pix*np.nanmax(data_jy_per_pixel_lr[0,0])/np.nanmax(reproj_hr_pix) #normalizing
     #reproj_hr_jy_arc2_norm =(reproj_hr_pixel_norm /beam_solid_angle_lr.to(u.arcsec**2).value)
