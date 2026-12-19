@@ -30,9 +30,10 @@ def read(hdu):
 #     print(np.nanmin(data_jy_beam),np.nanmax(data_jy_beam))
 
     data_jy_pix = data_jy_beam / pix_per_beam
-    data_jy_arc2 = (data_jy_pix / beam_solid_angle_arc2)
+    #data_jy_arc2 = (data_jy_pix / beam_solid_angle_arc2)
+
     #data_jy_arc2 = data_jy_pix * (pix_size_arcsec**2).value
-    #data_jy_arc2 = (data_jy_beam / beam_solid_angle_arc2).value
+    data_jy_arc2 = (data_jy_beam / beam_solid_angle_arc2)
 
 
 
