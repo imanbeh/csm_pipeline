@@ -50,6 +50,7 @@ def full_analysis(hr,lr):
     data_dens_1d = {}
     data_dens_2d = {}
 
+    #radial profile and density calculations
     for i in range(len(data)):
         sig = 1 # for sigma_clipped_stats
         star_sig = 3 #for masking out star
