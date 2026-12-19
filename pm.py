@@ -20,8 +20,8 @@ def pm_correct(hdu1,hdu2):
     header_1 = hdu1[0].header
     header_2 = hdu2[0].header
 
-    wcs_1 = WCS(header_1)
-    wcs_2 = WCS(header_2)
+    wcs_1 = WCS(header_1, relax=True)
+    #wcs_2 = WCS(header_2, relax = T)
 
     #getting observation dates
     time_1 = Time(header_1['DATE-OBS'])
