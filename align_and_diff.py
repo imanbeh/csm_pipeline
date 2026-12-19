@@ -99,10 +99,10 @@ def a_d(drhr, dlr,info_reproj,info_lr):
     #subtract data
     csm_jy_pixel = dlr_add-drhr_add 
     # convert new datasets to diff units
-    csm_jy_arc = csm_jy_pixel/info_lr['beam_solid_angle'].to(u.arcsec**2).value
+    csm_jy_arc = csm_jy_pixel/ (info_lr['pix_size_arcsec']**2).value #info_lr['beam_solid_angle'].to(u.arcsec**2).value
 
-    data_lr_centered_add_jy_arc2 = dlr_add/info_lr['beam_solid_angle'].to(u.arcsec**2).value
-    reproj_hr_pixel_centered_add_jy_arc2 = drhr_add/info_lr['beam_solid_angle'].to(u.arcsec**2).value
+    data_lr_centered_add_jy_arc2 = dlr_add / (info_lr['pix_size_arcsec']**2).value#/info_lr['beam_solid_angle'].to(u.arcsec**2).value
+    reproj_hr_pixel_centered_add_jy_arc2 = drhr_add / (info_lr['pix_size_arcsec']**2).value#/info_lr['beam_solid_angle'].to(u.arcsec**2).value
 
 
     data_csm = {'jy_pix': csm_jy_pixel, 'jy_arc2': csm_jy_arc, 'position': pos,
