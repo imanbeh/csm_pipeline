@@ -18,35 +18,36 @@ lmda = 887.0*u.um #microns
 lmda_cm = 0.0887*u.cm
 lmda_AA = 8.87e6*u.AA
 
+print("Density Model Imported")
 
-def density_model(Sarr, Rarr, pr = False):
+def density_model(Sarr, Rarr, S_err, pr = False):
     '''
     turns intensity into density. 
     lmda = wavelength
     Sarr = intensity array profile in jy/arc2
     Rarr = radii
+    S_err = background value. default is 1, but will print error message
     p = print. do you want to print Sarr kpa and B before printing?
     '''
     T = temp(Rarr,pr)
 
     B = BlackBody(temperature = T)
     kpa = kappa(lmda)
-
     B=B(lmda_AA)
     arcsec2_per_sr=4.25e10*u.arcsec**2/u.sr
     ergcmshz_per_jy = 1.0e-23*u.erg/u.cm**2/u.s/u.Hz/u.Jy
 
     B_jy_arcsec2 = B/arcsec2_per_sr/ergcmshz_per_jy
     
-
-    sigma= Sarr/ (kpa*B_jy_arcsec2)
+    sigma = Sarr/ (kpa*B_jy_arcsec2)
+    sigma_err = S_err / (kpa*B_jy_arcsec2)
 
     if pr==True:
         print("Sarr :", Sarr)
         print("kpa :",kpa)
         print("B: ", B_jy_arcsec2)
 
-    return sigma
+    return sigma, sigma_err
 
 def kappa(lmda):
     k = k160*(lmda/(160*u.um))**(-1*beta)
@@ -76,3 +77,5 @@ def temp(Rarr, pr=False):
             print("T :", T)
 
     return T
+
+
