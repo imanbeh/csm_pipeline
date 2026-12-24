@@ -76,8 +76,11 @@ def match(data_hr, data_lr, info_hr, info_lr):
 
     daofind = DAOStarFinder(fwhm = 3.0, threshold = 5*std_cv.value)
 
-    data_reproj = {"jy_arc2": reproj_hr_jy_arc2, "jy_pix": reproj_hr_pix, "jy_pix_norm": reproj_hr_pixel_norm,
-              "jy_arc2_norm": reproj_hr_jy_arc2_norm}
+    data_reproj = {"jy_arc2": reproj_hr_jy_arc2_norm, "jy_pix": reproj_hr_pixel_norm}
+
+    # data_reproj = {"jy_arc2": reproj_hr_jy_arc2, "jy_pix": reproj_hr_pix, "jy_pix_norm": reproj_hr_pixel_norm,
+    #              "jy_arc2_norm": reproj_hr_jy_arc2_norm}
+    
     info_reproj = {"position": position_conv, "median": median_cv, "pix_size_arcsec": info_lr['pix_size_arcsec']}
 
     return data_reproj, info_reproj
