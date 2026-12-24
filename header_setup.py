@@ -14,7 +14,7 @@ def read(hdu):
     '''
 
     #hdu = fits.open(filename)
-    data_jy_beam = hdu[0].data
+    data_jy_beam = hdu[0].data[0,0,...]
     header = hdu[0].header
 
     beam = (header['BMAJ'] * u.deg, header['BMIN']*u.deg)
